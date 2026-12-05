@@ -46,6 +46,7 @@ pip install pillow --upgrade --target "ПУТЬ К ПАПКЕ С mokaGram" --pla
 ## Возможные ошибки при подключении
 
 **При нажатии на кнопку `Войти в Spotify` возникает ошибка:** <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED]: cercificate verify failed to get local issuer cercificate...
+
 **Решение:** Открываем PowerShell **от имени администратора**, пишем данную команду(обновляем корневые сертификаты винды):
 ```
 certutil -generateSSTFromWU "$env:TEMP\roots.sst"
