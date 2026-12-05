@@ -1,6 +1,7 @@
 # Spotify
 
 Плагин отправляет карточку песни которая играет у вас в Spotify в тот момент. Это тутор подключения Spotify для особо одаренных <3
+**API РАБОТАЕТ ТОЛЬКО НА АККАУНТАХ С ПОДПИСКОЙ PREMIUM**
 
 ## Подключение 
 
@@ -47,7 +48,7 @@ pip install pillow --upgrade --target "ПУТЬ К ПАПКЕ С mokaGram" --pla
 
 **При нажатии на кнопку `Войти в Spotify` возникает ошибка:** <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED]: cercificate verify failed to get local issuer cercificate...
 
-**Решение:** Открываем PowerShell **от имени администратора**, пишем данную команду(обновляем корневые сертификаты винды):
+**Решение: Открываем PowerShell **от имени администратора**, пишем данную команду(обновляем корневые сертификаты винды):**
 ```
 certutil -generateSSTFromWU "$env:TEMP\roots.sst"
 Import-Certificate -FilePath "$env:TEMP\roots.sst" -CertStoreLocation
