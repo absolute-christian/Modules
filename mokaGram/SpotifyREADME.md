@@ -43,6 +43,17 @@ pip install pillow --upgrade --target "ПУТЬ К ПАПКЕ С mokaGram" --pla
 | `--target` | папка, где лежит `mokaGram.exe` |
 | `--python-version` | версия из шага 1 (`3.12` для `python312.dll`) |
 
+## Возможные ошибки при подключении
+
+**При нажатии на кнопку 'Войти в Spotify' возникает ошибка: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED]: cercificate verify failed to get local issuer cercificate...
+**Решение:** Открываем PowerShell **от имени администратора**, пишем данную команду(обновляем корневые сертификаты винды):
+```
+certutil -generateSSTFromWU "$env:TEMP\roots.sst"
+Import-Certificate -FilePath "$env:TEMP\roots.sst" -CertStoreLocation
+Cert:\LocalMachine\Root
+```
+Перезапускаем полностью MokaGram и насладжаемся
+
 **3. ** Рядом с `python312.dll` должны появиться папка `PIL` и папка `pillow-<версия>.dist-info`
 
 **4. Перезапусти mokaGram** полностью и напиши `.now` в каком то чате
